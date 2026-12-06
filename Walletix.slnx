@@ -1,2 +1,19 @@
 <Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/BuildingBlocks/">
+    <Project Path="src/BuildingBlocks/Walletix.BuildingBlocks.Api/Walletix.BuildingBlocks.Api.csproj" Id="f6757c80-b205-4872-aff2-13f087471b2f" />
+    <Project Path="src/BuildingBlocks/Walletix.BuildingBlocks.Application/Walletix.BuildingBlocks.Application.csproj" Id="0c79df78-2687-4e26-a93a-6e241224da94" />
+    <Project Path="src/BuildingBlocks/Walletix.BuildingBlocks.Infrastructure/Walletix.BuildingBlocks.Infrastructure.csproj" Id="6a7eed4a-d2ee-4a11-8313-6e3d2477be98" />
+  </Folder>
+  <Folder Name="/src/Services/" />
+  <Folder Name="/src/Services/Identity/">
+    <Project Path="src/Services/Identity/Walletix.Identity.Api/Walletix.Identity.Api.csproj" Id="c69bab26-71d8-4849-8336-9b1ed935fb31" />
+    <Project Path="src/Services/Identity/Walletix.Identity.Application/Walletix.Identity.Application.csproj" Id="198651a1-e604-46c2-a4e6-df140e16ff35" />
+    <Project Path="src/Services/Identity/Walletix.Identity.Contracts/Walletix.Identity.Contracts.csproj" Id="218351eb-8019-4caa-b312-d04b8a8989e2" />
+    <Project Path="src/Services/Identity/Walletix.Identity.Domain/Walletix.Identity.Domain.csproj" Id="c672e5b0-d93f-491e-9df3-8e10fef7be83" />
+    <Project Path="src/Services/Identity/Walletix.Identity.Infrastructure/Walletix.Identity.Infrastructure.csproj" Id="a36dc50c-1549-471d-b9aa-6b693e66bf62" />
+  </Folder>
+  <Project Path="docker-compose.dcproj">
+    <Build />
+  </Project>
 </Solution>

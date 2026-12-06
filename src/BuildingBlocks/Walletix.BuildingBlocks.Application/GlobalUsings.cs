@@ -1,0 +1,9 @@
+﻿global using System.Linq.Expressions;
+global using System.Reflection;
+global using MediatR;
+global using Microsoft.Extensions.DependencyInjection;
+global using FluentValidation;
+global using ErrorOr;
+global using Walletix.BuildingBlocks.Application.Common.Behaviors;
+global using Microsoft.Extensions.Logging;
+global using System.Diagnostics;

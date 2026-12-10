@@ -1,3 +1,3 @@
 ﻿namespace Walletix.Identity.Contracts.Events;
 
-public record UserRegisteredIntegrationEvent(Guid UserId, string FullName, string Mobile);
+public record UserRegisteredIntegrationEvent(Guid MessageId, Guid UserId, string FullName, string Mobile);

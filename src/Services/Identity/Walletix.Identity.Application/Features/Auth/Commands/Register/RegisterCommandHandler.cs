@@ -47,7 +47,7 @@ public class RegisterCommandHandler(
 
         await refreshTokensRepository.CreateAsync(newRefreshToken, cancellationToken);
 
-        var userRegisteredIntegrationEvent = new UserRegisteredIntegrationEvent(newUser.Id, newUser.FullName, newUser.Mobile);
+        var userRegisteredIntegrationEvent = new UserRegisteredIntegrationEvent(Guid.NewGuid(), newUser.Id, newUser.FullName, newUser.Mobile);
 
         await outboxWriter.WriteAsync(userRegisteredIntegrationEvent, cancellationToken);
 

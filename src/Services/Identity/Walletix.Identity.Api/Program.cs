@@ -1,5 +1,7 @@
 var builder = WebApplication.CreateBuilder(args);
 
+builder.AddSharedSettings();
+
 builder.Services.AddIdentityInfrastructure(builder.Configuration, []);
 builder.Services.AddIdentityApplication();
 builder.Services.AddBuildingBlocksApi([typeof(RegisterEndpoint).Assembly]);

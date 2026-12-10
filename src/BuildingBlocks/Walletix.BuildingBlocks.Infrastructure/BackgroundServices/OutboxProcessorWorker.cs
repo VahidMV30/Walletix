@@ -57,7 +57,11 @@ public class OutboxProcessorWorker<TDbContext>(
 
                 var payload = JsonSerializer.Deserialize(message.Payload, eventType)!;
 
-                await publishEndpoint.Publish(payload, eventType, ctx => ctx.MessageId = message.Id, cancellationToken);
+                await publishEndpoint.Publish(payload, eventType, ctx =>
+                {
+                    ctx.MessageId = message.Id;
+                    ctx.Mandatory = true;
+                }, cancellationToken);
 
                 message.ProcessedAt = timeProvider.GetUtcNow().UtcDateTime;
                 await dbContext.SaveChangesAsync(cancellationToken);

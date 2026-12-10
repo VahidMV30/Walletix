@@ -1,6 +1,6 @@
 ﻿namespace Walletix.Identity.Infrastructure.Persistence;
 
-public class IdentityDataSeeder(IConfiguration configuration, IdentityDbContext dbContext, ISecurityService securityService) : IDataSeeder
+public class IdentityDataSeeder(IConfiguration configuration, IdentityDbContext dbContext, ISecurityService securityService, IOutboxWriter outboxWriter) : IDataSeeder
 {
     public async Task SeedAllAsync()
     {
@@ -44,6 +44,10 @@ public class IdentityDataSeeder(IConfiguration configuration, IdentityDbContext 
             };
 
             await dbContext.AddAsync(adminUser);
+
+            var userRegisteredIntegrationEvent = new UserRegisteredIntegrationEvent(Guid.NewGuid(), adminUser.Id, adminUser.FullName, adminUser.Mobile);
+
+            await outboxWriter.WriteAsync(userRegisteredIntegrationEvent, CancellationToken.None);
 
             await dbContext.SaveChangesAsync();
         }

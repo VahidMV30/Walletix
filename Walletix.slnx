@@ -13,6 +13,13 @@
     <Project Path="src/Services/Identity/Walletix.Identity.Domain/Walletix.Identity.Domain.csproj" Id="c672e5b0-d93f-491e-9df3-8e10fef7be83" />
     <Project Path="src/Services/Identity/Walletix.Identity.Infrastructure/Walletix.Identity.Infrastructure.csproj" Id="a36dc50c-1549-471d-b9aa-6b693e66bf62" />
   </Folder>
+  <Folder Name="/src/Services/Wallet/">
+    <Project Path="src/Services/Wallet/Walletix.Wallet.Api/Walletix.Wallet.Api.csproj" Id="779290c9-af94-4bcf-83a2-7d72eff58170" />
+    <Project Path="src/Services/Wallet/Walletix.Wallet.Application/Walletix.Wallet.Application.csproj" Id="c9afbfeb-4483-4905-b4b0-cfb353640049" />
+    <Project Path="src/Services/Wallet/Walletix.Wallet.Contracts/Walletix.Wallet.Contracts.csproj" Id="75e1105e-7f8f-4877-9918-b4a660e30eeb" />
+    <Project Path="src/Services/Wallet/Walletix.Wallet.Domain/Walletix.Wallet.Domain.csproj" Id="feb2c78d-52e0-4535-84a9-59179c996898" />
+    <Project Path="src/Services/Wallet/Walletix.Wallet.Infrastructure/Walletix.Wallet.Infrastructure.csproj" Id="d8e90e18-7a12-4184-a4e7-3f14c4d72dcc" />
+  </Folder>
   <Project Path="docker-compose.dcproj">
     <Build />
   </Project>

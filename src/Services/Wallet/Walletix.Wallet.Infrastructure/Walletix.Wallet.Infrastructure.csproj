@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>net10.0</TargetFramework>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+	</PropertyGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\..\..\BuildingBlocks\Walletix.BuildingBlocks.Infrastructure\Walletix.BuildingBlocks.Infrastructure.csproj" />
+	  <ProjectReference Include="..\Walletix.Wallet.Application\Walletix.Wallet.Application.csproj" />
+	  <ProjectReference Include="..\Walletix.Wallet.Domain\Walletix.Wallet.Domain.csproj" />
+	</ItemGroup>
+
+</Project>

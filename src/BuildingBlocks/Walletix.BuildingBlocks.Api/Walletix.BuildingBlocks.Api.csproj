@@ -7,6 +7,12 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+		<Content Include="appsettings.shared.json">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+
+	<ItemGroup>
 		<PackageReference Include="AspNetCore.HealthChecks.Rabbitmq" Version="9.0.0" />
 		<PackageReference Include="AspNetCore.HealthChecks.SqlServer" Version="9.0.0" />
 		<PackageReference Include="Carter" Version="10.0.0" />
@@ -16,6 +22,7 @@
 
 	<ItemGroup>
 		<ProjectReference Include="..\Walletix.BuildingBlocks.Application\Walletix.BuildingBlocks.Application.csproj" />
+		<ProjectReference Include="..\Walletix.BuildingBlocks.Infrastructure\Walletix.BuildingBlocks.Infrastructure.csproj" />
 	</ItemGroup>
 
 </Project>

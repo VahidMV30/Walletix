@@ -5,10 +5,21 @@ services:
       context: .
       dockerfile: src/Services/Identity/Walletix.Identity.Api/Dockerfile
 
+  walletix.wallet.api:
+    image: ${DOCKER_REGISTRY-}walletix-wallet-api
+    build:
+      context: .
+      dockerfile: src/Services/Wallet/Walletix.Wallet.Api/Dockerfile
+
   identity-sqlserver:
     image: mcr.microsoft.com/mssql/server:2025-latest
     volumes:
       - identity-sqlserver-data:/var/opt/mssql
+
+  wallet-sqlserver:
+    image: mcr.microsoft.com/mssql/server:2025-latest
+    volumes:
+      - wallet-sqlserver-data:/var/opt/mssql
 
   rabbitmq:
     image: rabbitmq:4.4.1-management
@@ -22,5 +33,6 @@ services:
 
 volumes:
   identity-sqlserver-data:
+  wallet-sqlserver-data:
   rabbitmq-data:
   seq-data:

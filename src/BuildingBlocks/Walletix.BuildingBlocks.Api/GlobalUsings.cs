@@ -1,9 +1,11 @@
 ﻿global using System.Reflection;
 global using Carter;
-global using Microsoft.Extensions.DependencyInjection;
 global using ErrorOr;
-global using Microsoft.AspNetCore.Http;
 global using Microsoft.AspNetCore.Diagnostics;
-global using Microsoft.Extensions.Logging;
+global using Microsoft.AspNetCore.Http;
 global using Microsoft.AspNetCore.Mvc;
+global using Microsoft.Extensions.DependencyInjection;
+global using Microsoft.Extensions.Logging;
 global using Walletix.BuildingBlocks.Api.ExceptionHandling;
+global using Microsoft.Data.SqlClient;
+global using Microsoft.EntityFrameworkCore;

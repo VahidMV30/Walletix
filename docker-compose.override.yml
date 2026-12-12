@@ -14,8 +14,8 @@ services:
       - RabbitMQ__Password=guest
       - Serilog__WriteTo__1__Args__serverUrl=http://seq:5341
     ports:
-      - "5001:8080"
-      - "5051:8081"
+      - "5000:8080"
+      - "5050:8081"
     depends_on:
       identity-sqlserver:
         condition: service_healthy
@@ -43,10 +43,39 @@ services:
       - RabbitMQ__Password=guest
       - Serilog__WriteTo__1__Args__serverUrl=http://seq:5341
     ports:
-      - "7001:8080"
-      - "7071:8081"
+      - "5001:8080"
+      - "5051:8081"
     depends_on:
       wallet-sqlserver:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      seq:
+        condition: service_healthy
+    volumes:
+      - ${APPDATA}/Microsoft/UserSecrets:/home/app/.microsoft/usersecrets:ro
+      - ${APPDATA}/Microsoft/UserSecrets:/root/.microsoft/usersecrets:ro
+      - ${APPDATA}/ASP.NET/Https:/https:ro
+
+  walletix.transactions.api:
+    container_name: walletix-transactions-api
+    restart: always
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_HTTP_PORTS=8080
+      - ASPNETCORE_HTTPS_PORTS=8081
+      - ASPNETCORE_Kestrel__Certificates__Default__Path=/https/walletix.transactions.api.pfx
+      - ASPNETCORE_Kestrel__Certificates__Default__Password=WalletixDev2026!
+      - ConnectionStrings__Walletix-Transactions=Server=transactions-sqlserver,1433;Database=Walletix-Transactions;User Id=sa;Password=V.m123456789;TrustServerCertificate=True
+      - RabbitMQ__Host=rabbitmq
+      - RabbitMQ__UserName=guest
+      - RabbitMQ__Password=guest
+      - Serilog__WriteTo__1__Args__serverUrl=http://seq:5341
+    ports:
+      - "5002:8080"
+      - "5052:8081"
+    depends_on:
+      transactions-sqlserver:
         condition: service_healthy
       rabbitmq:
         condition: service_healthy
@@ -80,6 +109,21 @@ services:
       MSSQL_SA_PASSWORD: "V.m123456789"
     ports:
       - "1434:1433"
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q \"SELECT 1\" || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+
+  transactions-sqlserver:
+    container_name: "walletix-transactions-sqlserver"
+    restart: always
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "V.m123456789"
+    ports:
+      - "1435:1433"
     healthcheck:
       test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P \"$$MSSQL_SA_PASSWORD\" -Q \"SELECT 1\" || exit 1"]
       interval: 10s

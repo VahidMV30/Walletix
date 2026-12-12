@@ -38,6 +38,7 @@ public class CreditCommandHandler(
                 wallet.UserId,
                 command.Amount,
                 wallet.Balance,
+                null,
                 DateTime.UtcNow),
             cancellationToken);
 

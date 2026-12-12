@@ -39,6 +39,7 @@ public class DebitCommandHandler(
             wallet.UserId,
             command.Amount,
             wallet.Balance,
+            null,
             DateTime.UtcNow), cancellationToken);
 
         await unitOfWork.CommitChangesAsync(cancellationToken);

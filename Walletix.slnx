@@ -13,6 +13,13 @@
     <Project Path="src/Services/Identity/Walletix.Identity.Domain/Walletix.Identity.Domain.csproj" Id="c672e5b0-d93f-491e-9df3-8e10fef7be83" />
     <Project Path="src/Services/Identity/Walletix.Identity.Infrastructure/Walletix.Identity.Infrastructure.csproj" Id="a36dc50c-1549-471d-b9aa-6b693e66bf62" />
   </Folder>
+  <Folder Name="/src/Services/Transactions/">
+    <Project Path="src/Services/Transactions/Walletix.Transactions.Api/Walletix.Transactions.Api.csproj" Id="868433f8-5bcd-49a3-aa50-eee6ecdb3115" />
+    <Project Path="src/Services/Transactions/Walletix.Transactions.Application/Walletix.Transactions.Application.csproj" Id="064e0170-98da-413a-9b28-3f073f14b543" />
+    <Project Path="src/Services/Transactions/Walletix.Transactions.Contracts/Walletix.Transactions.Contracts.csproj" Id="1b5c47d9-ab71-4e15-8d4d-9b50476f745b" />
+    <Project Path="src/Services/Transactions/Walletix.Transactions.Domain/Walletix.Transactions.Domain.csproj" Id="6fd3c52f-7533-4f1c-aba2-da27c0a0cecc" />
+    <Project Path="src/Services/Transactions/Walletix.Transactions.Infrastructure/Walletix.Transactions.Infrastructure.csproj" Id="d27612b2-0f41-4afc-931f-8e70503055bd" />
+  </Folder>
   <Folder Name="/src/Services/Wallet/">
     <Project Path="src/Services/Wallet/Walletix.Wallet.Api/Walletix.Wallet.Api.csproj" Id="779290c9-af94-4bcf-83a2-7d72eff58170" />
     <Project Path="src/Services/Wallet/Walletix.Wallet.Application/Walletix.Wallet.Application.csproj" Id="c9afbfeb-4483-4905-b4b0-cfb353640049" />

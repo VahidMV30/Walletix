@@ -1,0 +1,17 @@
+﻿global using MediatR;
+global using Walletix.BuildingBlocks.Application.Common.CQRS;
+global using Walletix.BuildingBlocks.Application.Interfaces.Repositories;
+global using Walletix.Transactions.Domain.Entities;
+global using Walletix.Transactions.Application.Interfaces;
+global using Walletix.Transactions.Application.Interfaces.Repositories;
+global using Walletix.Transactions.Domain.Enums;
+global using Walletix.Wallet.Contracts.Events;
+global using Microsoft.Extensions.DependencyInjection;
+global using Walletix.BuildingBlocks.Application;
+global using Walletix.Transactions.Application.Features.Transactions.Commands.RecordCredit;
+global using Walletix.Transactions.Application.Common.DTOs.Transactions;
+global using Walletix.Transactions.Application.Common.DTOs;
+global using Walletix.BuildingBlocks.Application.Interfaces.Services;
+global using ErrorOr;
+global using Walletix.Transactions.Application.Common.Messages;
+global using Walletix.Transactions.Application.Common.Errors;

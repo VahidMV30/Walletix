@@ -1,0 +1,17 @@
+﻿global using Carter;
+global using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+global using RabbitMQ.Client;
+global using Serilog;
+global using System.Text.Json.Serialization;
+global using Walletix.BuildingBlocks.Api;
+global using Walletix.Transactions.Api.Extensions;
+global using Walletix.Transactions.Infrastructure;
+global using Walletix.Transactions.Application;
+global using MediatR;
+global using Walletix.Transactions.Application.Common.DTOs;
+global using Walletix.Transactions.Application.Features.Transactions.Queries.GetMyTransactions;
+global using Walletix.Transactions.Api.Endpoints.Transactions;
+global using Walletix.BuildingBlocks.Api.Extensions;
+global using Walletix.Transactions.Application.Features.Transactions.Queries.GetTransactionById;
+global using Walletix.Transactions.Application.Features.Transactions.Queries.GetUserTransactions;
+global using Walletix.BuildingBlocks.Application.Common.Constants;
